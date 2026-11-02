@@ -1,41 +1,71 @@
 # Spring — Ecossistema para Desenvolvimento Java
 
-## 1. Introdução
-
-O **Spring** é um dos principais ecossistemas utilizados no desenvolvimento de aplicações Java. Ele fornece um conjunto de projetos, ferramentas e recursos que facilitam a construção de aplicações modernas, desde aplicações Web e APIs REST até sistemas distribuídos, aplicações seguras, soluções em nuvem e sistemas orientados a dados.
-
-Para quem está começando, é importante compreender que **Spring não é uma única tecnologia**.
-
-O Spring é um **ecossistema formado por diversos projetos**, cada um destinado a resolver determinados problemas do desenvolvimento de software.
-
-Neste material, o estudo será realizado de forma progressiva, partindo dos conceitos fundamentais e avançando para aplicações Web, persistência de dados, segurança e computação em nuvem.
-
-A proposta é compreender primeiro **como as partes se relacionam** e, posteriormente, aprofundar a implementação de cada uma delas.
+> **Resumo em uma frase:** Spring é um conjunto de projetos Java que ajuda a construir aplicações organizadas, testáveis e prontas para crescer — de uma API simples a sistemas distribuídos.
 
 ---
 
-# 2. O que é o Spring?
+## Sumário
 
-O Spring é um ecossistema para desenvolvimento de aplicações Java baseado em conceitos como:
+1. [Introdução](#1-introdução)
+2. [O que é o Spring?](#2-o-que-é-o-spring)
+3. [Spring não é apenas Spring Framework](#3-spring-não-é-apenas-spring-framework)
+4. [Conceitos fundamentais: IoC e Injeção de Dependências](#4-conceitos-fundamentais-ioc-e-injeção-de-dependências)
+5. [Ferramentas necessárias](#5-ferramentas-necessárias)
+6. [Como começar: sua primeira aplicação Spring Boot](#6-como-começar-sua-primeira-aplicação-spring-boot)
+7. [Spring Boot](#7-spring-boot)
+8. [Spring MVC e API REST](#8-spring-mvc-e-api-rest)
+9. [OpenAPI e Swagger](#9-openapi-e-swagger)
+10. [Spring Data JPA](#10-spring-data-jpa)
+11. [Spring Security, autenticação, autorização e JWT](#11-spring-security-autenticação-autorização-e-jwt)
+12. [Spring Cloud e microsserviços](#12-spring-cloud-e-microsserviços)
+13. [A arquitetura completa](#13-a-arquitetura-completa)
+14. [Módulos deste repositório](#14-módulos-deste-repositório)
+15. [Ordem recomendada de estudo](#15-ordem-recomendada-de-estudo)
+16. [Resumo para quem está começando](#16-resumo-para-quem-está-começando)
+17. [Erros comuns de iniciantes](#17-erros-comuns-de-iniciantes)
+18. [Referências](#referências)
 
-* Inversão de Controle (IoC);
-* Injeção de Dependências (DI);
-* desenvolvimento modular;
-* separação de responsabilidades;
-* configuração de aplicações;
-* desenvolvimento Web;
-* acesso a dados;
-* segurança;
-* integração entre sistemas;
-* aplicações distribuídas.
+---
 
-Um dos principais objetivos do Spring é reduzir a complexidade necessária para desenvolver e manter aplicações Java.
+## 1. Introdução
 
-Em vez de uma aplicação concentrar todas as suas responsabilidades em um único local, o Spring permite organizar a aplicação em componentes com responsabilidades específicas.
+O **Spring** é um dos principais ecossistemas para o desenvolvimento de aplicações Java. Ele oferece projetos, ferramentas e recursos para construir desde aplicações Web e APIs REST até sistemas distribuídos, seguros e orientados a dados.
 
-Uma aplicação pode, por exemplo, possuir componentes responsáveis por:
+Para quem está começando, o ponto mais importante é:
 
-```text
+> **Spring não é uma única tecnologia.** É um **ecossistema** formado por vários projetos, cada um resolvendo um tipo de problema.
+
+Este material é **progressivo**: primeiro entendemos como as partes se relacionam; depois aprofundamos cada uma delas nos módulos do repositório.
+
+### Pré-requisitos
+
+Para aproveitar bem este material, é recomendável conhecer:
+
+- Java básico (classes, objetos, herança, interfaces);
+- noções de **orientação a objetos** (encapsulamento e polimorfismo);
+- noções de HTTP (requisição, resposta, métodos e códigos de status);
+- uso básico de terminal e de Git.
+
+---
+
+## 2. O que é o Spring?
+
+O Spring é baseado em ideias como:
+
+- **Inversão de Controle (IoC)**;
+- **Injeção de Dependências (DI)**;
+- desenvolvimento modular;
+- separação de responsabilidades;
+- configuração de aplicações;
+- desenvolvimento Web;
+- acesso a dados;
+- segurança;
+- integração entre sistemas;
+- aplicações distribuídas.
+
+O objetivo central é **reduzir a complexidade** de desenvolver e manter aplicações Java. Em vez de concentrar tudo em um único lugar, a aplicação é dividida em componentes com responsabilidades específicas:
+
+```
 Receber requisições
        ↓
 Processar regras de negócio
@@ -51,350 +81,352 @@ Essa organização facilita a manutenção, os testes e a evolução do sistema.
 
 ---
 
-# 3. Spring não é apenas Spring Framework
+## 3. Spring não é apenas Spring Framework
 
-Uma das primeiras dificuldades encontradas por quem começa a estudar Spring é entender a quantidade de nomes existentes.
+É comum o iniciante se confundir com a quantidade de nomes:
 
-É comum encontrar termos como:
+- Spring Framework;
+- Spring Boot;
+- Spring MVC;
+- Spring Data / Spring Data JPA;
+- Spring Security;
+- Spring Cloud;
+- Spring Batch;
+- Spring Integration;
+- Spring AI;
+- Spring Modulith.
 
-* Spring Framework;
-* Spring Boot;
-* Spring MVC;
-* Spring Data;
-* Spring Data JPA;
-* Spring Security;
-* Spring Cloud;
-* Spring Batch;
-* Spring Integration;
-* Spring AI;
-* Spring Modulith.
+Esses nomes **não são versões diferentes do mesmo software**. São projetos de um mesmo ecossistema, e podem trabalhar juntos na mesma aplicação.
 
-Esses nomes não representam simplesmente versões diferentes do mesmo software.
-
-Eles fazem parte de um **ecossistema**.
-
-Uma forma simples de visualizar isso é:
-
-```text
+```
                          SPRING
                            │
         ┌──────────────────┼──────────────────┐
         │                  │                  │
         ▼                  ▼                  ▼
-     Spring Boot       Spring MVC       Spring Data
-        │                  │                  │
+  Spring Framework     Spring Boot       Spring Data
+  (base: IoC/DI, MVC)  (facilita tudo)        │
         │                  │                  ▼
-        │                  │              Data JPA
-        │                  │
-        │                  ▼
-        │                Web/API
-        │
-        ├──────────────► Security
-        │
-        └──────────────► Cloud
+        ▼                  │              Data JPA
+    Spring MVC             │
+        │                  ├──────────────► Security
+        ▼                  │
+     Web / API             └──────────────► Cloud
 ```
 
-Cada projeto possui uma finalidade diferente, mas eles podem trabalhar juntos dentro de uma mesma aplicação.
+| Projeto | Para que serve |
+|---|---|
+| **Spring Framework** | Núcleo: contêiner IoC/DI, Web MVC, transações, testes |
+| **Spring Boot** | Cria e executa aplicações Spring com o mínimo de configuração |
+| **Spring MVC** | Recebe requisições HTTP e constrói APIs/aplicações Web |
+| **Spring Data (JPA)** | Acesso a bancos de dados |
+| **Spring Security** | Autenticação e autorização |
+| **Spring Cloud** | Sistemas distribuídos e microsserviços |
 
 ---
 
-# 4. Por que estudar Spring de forma progressiva?
+## 4. Conceitos fundamentais: IoC e Injeção de Dependências
 
-Uma aplicação Spring pode envolver muitas tecnologias.
+Antes de ver código Spring, vale entender a ideia que está por trás de quase tudo.
 
-Se todas forem apresentadas simultaneamente, o iniciante pode encontrar dificuldades para compreender qual é a responsabilidade de cada componente.
+**Sem Spring**, a classe cria suas próprias dependências:
 
-Por isso, este material segue uma evolução conceitual:
-
-```text
-Spring
-  ↓
-Spring Boot
-  ↓
-Spring MVC
-  ↓
-Spring Data JPA
-  ↓
-Spring Security
-  ↓
-Spring Cloud
+```java
+public class PedidoService {
+    private final PedidoRepository repository = new PedidoRepository(); // acoplamento forte
+}
 ```
 
-Essa sequência pode ser entendida como uma evolução natural de uma aplicação.
+**Com Spring**, a classe apenas *declara* o que precisa, e o Spring *entrega* (injeta) o objeto pronto:
 
-Primeiro aprendemos a **construir a aplicação**.
+```java
+@Service
+public class PedidoService {
 
-Depois aprendemos a **receber requisições e disponibilizar APIs**.
+    private final PedidoRepository repository;
 
-Em seguida aprendemos a **persistir informações**.
+    public PedidoService(PedidoRepository repository) { // o Spring injeta aqui
+        this.repository = repository;
+    }
+}
+```
 
-Depois aprendemos a **proteger a aplicação**.
+- **Inversão de Controle (IoC):** quem controla a criação e o ciclo de vida dos objetos deixa de ser o seu código e passa a ser o **contêiner do Spring**.
+- **Injeção de Dependências (DI):** é a técnica pela qual o contêiner entrega as dependências a cada objeto.
+- **Bean:** qualquer objeto gerenciado pelo contêiner do Spring.
 
-Por fim, estudamos como lidar com **sistemas distribuídos e computação em nuvem**.
+Anotações de estereótipo mais comuns: `@Component`, `@Service`, `@Repository`, `@Controller` e `@RestController`.
+
+> **Dica:** prefira a **injeção por construtor** (como no exemplo). Ela deixa as dependências explícitas e facilita os testes.
 
 ---
 
-# 5. A evolução de uma aplicação Spring
+## 5. Ferramentas necessárias
 
-Imagine inicialmente uma aplicação Java simples.
+Para criar uma aplicação Spring simples, você precisa de poucas ferramentas. A tabela mostra o **conjunto recomendado para iniciantes**:
 
-Ela precisa realizar alguma atividade de negócio.
+| Necessidade | Recomendação | Alternativas |
+|---|---|---|
+| **JDK** (Java) | **JDK 25 (LTS)** ou **JDK 21 (LTS)** — distribuições como Eclipse Temurin ou OpenJDK | Amazon Corretto, Oracle JDK |
+| **Gerador de projeto** | **Spring Initializr** — <https://start.spring.io> | Assistente de projetos da própria IDE |
+| **Build** | **Maven** (via *Maven Wrapper* `mvnw`, já incluso no projeto) | Gradle |
+| **IDE** | **IntelliJ IDEA** | **VS Code** (Extension Pack for Java + Spring Boot Extension Pack), **Spring Tools** para Eclipse |
+| **Testar a API** | **Postman**, **Insomnia** ou **Bruno**; ou `curl` no terminal | Swagger UI (seção 9) |
+| **Banco de dados (início)** | **H2** (em memória, sem instalar nada) | — |
+| **Banco de dados (depois)** | **PostgreSQL** (de preferência via Docker) | MySQL/MariaDB |
+| **Cliente de banco** | **DBeaver** | DataGrip, pgAdmin |
+| **Controle de versão** | **Git** + GitHub | — |
+| **Contêineres (opcional)** | **Docker** / Docker Compose | Podman |
 
-Com Spring Boot, podemos estruturar essa aplicação.
+### Qual IDE escolher?
 
-Depois podemos disponibilizar seus recursos através de uma API.
+- **IntelliJ IDEA** é a escolha mais popular no mercado Java. O suporte específico a Spring (navegação entre beans, endpoints, assistentes) é mais completo na edição **Ultimate**, que possui licença educacional para estudantes e professores. As funcionalidades por edição mudam com o tempo; confira o site da JetBrains.
+- **VS Code** é uma opção gratuita e leve, boa para máquinas mais simples.
+- **Spring Tools** (para Eclipse ou VS Code) é gratuito e criado pela própria equipe do Spring.
 
-Posteriormente podemos armazenar os dados em um banco de dados.
+> **Regra prática:** use a IDE que você já domina. O que importa no começo é **JDK + Maven + Spring Initializr**; a IDE é questão de conforto.
 
-Depois podemos proteger os recursos.
+### Sobre a versão do Java
 
-Finalmente, se o sistema crescer, podemos utilizar conceitos de aplicações distribuídas.
+O Spring Boot 4 exige **no mínimo o Java 17**, mas recomenda-se usar uma versão **LTS** recente (**21** ou **25**). Verifique no Spring Initializr qual versão do Boot é a padrão no momento e escolha uma versão de Java compatível com ela.
 
-A evolução pode ser representada assim:
+Para verificar a instalação:
 
-```text
-                    APLICAÇÃO JAVA
-                          │
-                          ▼
-                   SPRING BOOT
-                          │
-                          ▼
-                    SPRING MVC
-                          │
-                          ▼
-                     API REST
-                          │
-                          ▼
-                  SPRING DATA JPA
-                          │
-                          ▼
-                    BANCO DE DADOS
-                          │
-                          ▼
-                  SPRING SECURITY
-                          │
-                          ▼
-                     SPRING CLOUD
+```bash
+java -version
 ```
-
-Cada etapa adiciona uma nova capacidade à aplicação.
 
 ---
 
-# 6. Spring Boot
+## 6. Como começar: sua primeira aplicação Spring Boot
 
-O **Spring Boot** facilita a criação, configuração e execução de aplicações Spring.
+Esta seção cria uma API mínima que responde "Olá, Spring!" no navegador.
 
-Uma das principais características do Spring Boot é reduzir a quantidade de configurações que o desenvolvedor precisa realizar manualmente.
+### Passo 1 — Gerar o projeto no Spring Initializr
 
-Ele utiliza mecanismos como:
+Acesse <https://start.spring.io> e configure:
 
-* configuração automática;
-* gerenciamento de dependências;
-* starters;
-* servidor Web embutido;
-* configuração baseada em convenções.
+| Campo | Valor sugerido |
+|---|---|
+| Project | **Maven** |
+| Language | **Java** |
+| Spring Boot | a versão **estável** padrão (evite versões `SNAPSHOT` e `M` / `RC`) |
+| Group | `br.edu.exemplo` (ou o seu domínio invertido) |
+| Artifact / Name | `demo` |
+| Packaging | **Jar** |
+| Java | **25** ou **21** |
+| Dependencies | **Spring Web** (e, opcionalmente, **Spring Boot DevTools**) |
 
-Por isso, o Spring Boot costuma ser a porta de entrada para o desenvolvimento moderno utilizando Spring.
+Clique em **Generate**, baixe o `.zip` e extraia em uma pasta de trabalho.
 
-A ideia principal pode ser resumida como:
+### Passo 2 — Conhecer a estrutura do projeto
 
-```text
+```
+demo/
+├── mvnw / mvnw.cmd              ← Maven Wrapper (não precisa instalar o Maven)
+├── pom.xml                      ← dependências e configuração do build
+└── src/
+    ├── main/
+    │   ├── java/br/edu/exemplo/demo/
+    │   │   └── DemoApplication.java   ← classe principal
+    │   └── resources/
+    │       └── application.properties ← configurações da aplicação
+    └── test/
+        └── java/br/edu/exemplo/demo/
+            └── DemoApplicationTests.java
+```
+
+A classe principal já vem pronta:
+
+```java
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+```
+
+`@SpringBootApplication` ativa a **configuração automática**, a **varredura de componentes** (a partir do pacote dessa classe) e a configuração da aplicação.
+
+### Passo 3 — Abrir o projeto na IDE
+
+Abra a pasta do projeto (ou o `pom.xml`) na IDE e aguarde o download das dependências pelo Maven.
+
+### Passo 4 — Criar o primeiro Controller
+
+Crie a classe `OlaController` **no mesmo pacote da classe principal (ou em um subpacote)**:
+
+```java
+package br.edu.exemplo.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class OlaController {
+
+    @GetMapping("/ola")
+    public String ola() {
+        return "Olá, Spring!";
+    }
+}
+```
+
+### Passo 5 — Executar
+
+Pela IDE, execute a classe `DemoApplication`. Ou, no terminal, dentro da pasta do projeto:
+
+```bash
+./mvnw spring-boot:run        # Linux / macOS
+mvnw.cmd spring-boot:run      # Windows
+```
+
+### Passo 6 — Testar
+
+Abra no navegador:
+
+```
+http://localhost:8080/ola
+```
+
+Ou use o terminal:
+
+```bash
+curl http://localhost:8080/ola
+```
+
+Se aparecer **Olá, Spring!**, sua primeira aplicação está funcionando. 🎉
+
+### Passo 7 — Evoluir aos poucos
+
+Depois do "Olá", o caminho natural é:
+
+```
+1. Retornar um objeto (JSON) em vez de texto
+        ↓
+2. Criar um CRUD em memória (Controller + Service)
+        ↓
+3. Persistir com Spring Data JPA + H2
+        ↓
+4. Trocar o H2 por PostgreSQL
+        ↓
+5. Documentar com Swagger UI
+        ↓
+6. Proteger com Spring Security
+```
+
+Exemplo do passo 1 (usando `record` do Java moderno):
+
+```java
+public record Aluno(Long id, String nome) {}
+
+@RestController
+public class AlunoController {
+
+    @GetMapping("/alunos/1")
+    public Aluno buscar() {
+        return new Aluno(1L, "Maria");
+    }
+}
+```
+
+O Spring converte o objeto em JSON automaticamente:
+
+```json
+{ "id": 1, "nome": "Maria" }
+```
+
+### Se der erro
+
+| Sintoma | Causa provável | Solução |
+|---|---|---|
+| `Port 8080 was already in use` | Outra aplicação usa a porta | Defina `server.port=8081` em `application.properties` |
+| `release version X not supported` | JDK instalado é mais antigo que o configurado no `pom.xml` | Instale o JDK correto ou ajuste a versão do Java no projeto |
+| `404 Not Found` | Controller fora do pacote da classe principal, ou caminho errado | Mova o Controller para o pacote (ou subpacote) da `@SpringBootApplication` |
+| IDE não reconhece o projeto | Dependências não baixadas | Recarregue o projeto Maven na IDE |
+
+---
+
+## 7. Spring Boot
+
+O **Spring Boot** facilita a criação, a configuração e a execução de aplicações Spring. Ele reduz a configuração manual por meio de:
+
+- **configuração automática** (*auto-configuration*);
+- **gerenciamento de dependências** (BOM);
+- **starters** (pacotes de dependências prontos, como o de Web ou de JPA);
+- **servidor Web embutido** (Tomcat por padrão);
+- **configuração por convenção** (`application.properties` / `application.yml`).
+
+```
 Spring Framework
        +
-Configurações
+Configurações automáticas
        +
-Dependências
+Dependências organizadas (starters)
        +
-Infraestrutura
+Servidor embutido
        ↓
 Spring Boot
        ↓
-Aplicação Spring
+Aplicação pronta para executar
 ```
 
-O objetivo não é substituir o Spring Framework.
-
-O Spring Boot facilita a utilização do ecossistema Spring.
+O Spring Boot **não substitui** o Spring Framework: ele torna o uso do ecossistema muito mais simples. Por isso costuma ser a **porta de entrada** do desenvolvimento moderno com Spring.
 
 ---
 
-# 7. Spring MVC
+## 8. Spring MVC e API REST
 
-Depois de compreender o funcionamento básico do Spring Boot, o próximo passo é entender como uma aplicação recebe requisições.
+Depois do Spring Boot, o próximo passo é entender **como a aplicação recebe requisições**. É o papel do **Spring MVC** (Model — View — Controller).
 
-É nesse contexto que aparece o **Spring MVC**.
+No desenvolvimento de APIs REST, o componente central é o **Controller**:
 
-MVC significa:
-
-**Model — View — Controller**
-
-No desenvolvimento de APIs REST, o componente mais importante inicialmente será o **Controller**, responsável por receber as requisições HTTP e encaminhá-las para o processamento adequado.
-
-Podemos visualizar:
-
-```text
+```
 Cliente
-   │
-   │ HTTP Request
+   │  HTTP Request
    ▼
-Spring MVC
+Spring MVC (DispatcherServlet)
    │
    ▼
 Controller
    │
    ▼
-Processamento
+Service (regra de negócio)
    │
    ▼
-HTTP Response
+HTTP Response (JSON)
    │
    ▼
 Cliente
 ```
 
-Dessa forma, o Spring MVC fornece a infraestrutura necessária para que a aplicação trabalhe com requisições e respostas HTTP.
+Uma **API REST** permite que outros sistemas, aplicações Web ou aplicativos móveis se comuniquem com a sua aplicação. As operações usam os métodos HTTP:
+
+| Método | Ação | Exemplo |
+|---|---|---|
+| `GET` | Consultar | `GET /alunos` |
+| `POST` | Criar | `POST /alunos` |
+| `PUT` | Atualizar (substituir) | `PUT /alunos/1` |
+| `PATCH` | Atualizar parcialmente | `PATCH /alunos/1` |
+| `DELETE` | Excluir | `DELETE /alunos/1` |
+
+Anotações mais usadas: `@RestController`, `@RequestMapping`, `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`, `@PathVariable`, `@RequestParam` e `@RequestBody`.
 
 ---
 
-# 8. API REST
+## 9. OpenAPI e Swagger
 
-Uma aplicação Spring pode disponibilizar seus recursos por meio de uma **API REST**.
+Quando a API passa a ter dezenas de endpoints, surge a pergunta: **como saber o que ela oferece?** É aqui que entram o **OpenAPI** e o **Swagger**.
 
-Uma API permite que outros sistemas, aplicações Web, aplicativos móveis ou outros clientes se comuniquem com a aplicação.
+- **OpenAPI** é uma **especificação** para descrever APIs (endpoints, métodos, parâmetros, entradas, saídas, respostas e autenticação). Pense nele como o **contrato** da API.
+- **Swagger** é o nome associado ao conjunto de ferramentas em torno dessa especificação. A mais conhecida é o **Swagger UI**, que mostra a documentação em uma interface visual e permite **testar** os endpoints.
+- **springdoc-openapi** é a biblioteca que **integra** uma aplicação Spring ao OpenAPI/Swagger UI.
 
-Por exemplo:
+### Swagger não é um módulo do Spring
 
-```text
-Cliente
-   │
-   │ HTTP
-   ▼
-API REST
-   │
-   ├── consultar dados
-   ├── cadastrar dados
-   ├── alterar dados
-   └── excluir dados
 ```
-
-As operações normalmente estão associadas aos métodos HTTP:
-
-```text
-GET       → consultar
-POST      → criar
-PUT       → atualizar
-PATCH     → atualizar parcialmente
-DELETE    → excluir
-```
-
-Nesse momento, a aplicação começa a funcionar como um serviço que pode ser consumido por diferentes clientes.
-
----
-
-# 9. Swagger e OpenAPI
-
-Quando uma API começa a possuir vários endpoints, surge um novo problema:
-
-> Como saber quais recursos a API disponibiliza?
-
-Imagine uma API com dezenas de operações.
-
-O desenvolvedor precisa conhecer:
-
-* quais endpoints existem;
-* quais métodos HTTP utilizar;
-* quais parâmetros devem ser enviados;
-* quais informações devem ser retornadas;
-* quais códigos HTTP podem ocorrer;
-* quais recursos exigem autenticação.
-
-É nesse contexto que entram **OpenAPI e Swagger**.
-
----
-
-# 10. O que é OpenAPI?
-
-O **OpenAPI** é uma especificação utilizada para descrever APIs.
-
-Podemos pensar no OpenAPI como um **contrato de descrição da API**.
-
-Ele permite representar informações como:
-
-```text
-Endpoint
-Método HTTP
-Parâmetros
-Dados de entrada
-Dados de saída
-Respostas
-Autenticação
-```
-
-Por exemplo, conceitualmente:
-
-```text
-API
- │
- ├── GET /alunos
- ├── GET /alunos/{id}
- ├── POST /alunos
- ├── PUT /alunos/{id}
- └── DELETE /alunos/{id}
-```
-
-O OpenAPI pode descrever cada uma dessas operações.
-
----
-
-# 11. E o que é Swagger?
-
-Swagger é o nome associado a um conjunto de ferramentas utilizado no ecossistema de documentação e interação com APIs.
-
-Um dos componentes mais conhecidos é o **Swagger UI**.
-
-O Swagger UI apresenta a documentação da API em uma interface visual.
-
-Em vez de consultar apenas arquivos ou documentos técnicos, o desenvolvedor pode visualizar os endpoints de maneira organizada.
-
-Conceitualmente:
-
-```text
-Spring
-  │
-  ▼
-API REST
-  │
-  ▼
-OpenAPI
-  │
-  ▼
-Swagger UI
-  │
-  ▼
-Documentação visual
-```
-
----
-
-# 12. Swagger não é um módulo do Spring
-
-Esta é uma distinção importante para quem está começando.
-
-Swagger não deve ser entendido simplesmente como:
-
-```text
-Spring
- ├── Boot
- ├── MVC
- ├── JPA
- ├── Security
- └── Swagger
-```
-
-Uma representação conceitualmente mais correta é:
-
-```text
 Spring
  ├── Spring Boot
  ├── Spring MVC
@@ -409,64 +441,25 @@ Integração
  └── springdoc-openapi
 ```
 
-O **springdoc-openapi** realiza a integração entre aplicações Spring e a documentação OpenAPI/Swagger.
+### Como Spring MVC e Swagger se relacionam
 
-Assim, uma aplicação Spring pode ter seus endpoints descritos e apresentados pelo Swagger UI.
-
----
-
-# 13. Como Spring MVC e Swagger se relacionam?
-
-Essa é uma das principais integrações deste material.
-
-O Spring MVC disponibiliza os endpoints.
-
-O OpenAPI descreve esses endpoints.
-
-O Swagger UI apresenta essa descrição.
-
-Podemos visualizar:
-
-```text
-                    SPRING MVC
-                         │
-                         ▼
-                    Controller
-                         │
-                         ▼
-                     Endpoint
-                         │
-                         ▼
-                  springdoc-openapi
-                         │
-                         ▼
-                      OpenAPI
-                         │
-                         ▼
-                    Swagger UI
+```
+SPRING MVC → Controller → Endpoint → springdoc-openapi → OpenAPI → Swagger UI
 ```
 
-Portanto:
+> **Spring MVC cria a API; OpenAPI descreve a API; Swagger UI apresenta e permite interagir com a documentação.**
 
-> **Spring MVC cria a API; OpenAPI descreve a API; Swagger UI apresenta e permite interagir com essa documentação.**
-
-Essa relação será utilizada novamente nos estudos de segurança e persistência de dados.
+> **Atenção à compatibilidade:** a versão do springdoc-openapi depende da versão do Spring Boot. Consulte a tabela de compatibilidade em <https://springdoc.org/> antes de adicionar a dependência.
 
 ---
 
-# 14. Spring Data JPA
+## 10. Spring Data JPA
 
-Depois de aprender a disponibilizar uma API, surge outra necessidade:
+Depois que a API funciona, surge a próxima pergunta: **onde os dados serão armazenados?**
 
-> Onde os dados serão armazenados?
+O **Spring Data JPA** simplifica a camada de acesso a dados:
 
-Uma aplicação real normalmente precisa trabalhar com algum mecanismo de persistência.
-
-É nesse contexto que entra o **Spring Data JPA**.
-
-A arquitetura passa a ser:
-
-```text
+```
 Cliente
    │
    ▼
@@ -485,243 +478,77 @@ JPA / Hibernate
 Banco de Dados
 ```
 
-O Spring Data simplifica o desenvolvimento da camada responsável pelo acesso aos dados.
+- **JPA** é a especificação de persistência de objetos Java em bancos relacionais.
+- **Hibernate** é a implementação de JPA mais utilizada.
+- **Spring Data JPA** reduz o código necessário: basta declarar uma interface `Repository`.
 
-O JPA fornece uma especificação para persistência de objetos Java em bancos de dados relacionais, enquanto implementações como Hibernate realizam o trabalho correspondente.
+Exemplo conceitual:
+
+```java
+@Entity
+public class Aluno {
+    @Id @GeneratedValue
+    private Long id;
+    private String nome;
+    // getters e setters
+}
+
+public interface AlunoRepository extends JpaRepository<Aluno, Long> {
+}
+```
+
+### API + Swagger + Data JPA
+
+```
+Swagger UI → API REST → Controller → Service → Repository → Data JPA → Database
+```
+
+Observe que o **Swagger não acessa o banco de dados**. Ele interage com a **API**, que usa as camadas de negócio e persistência.
 
 ---
 
-# 15. API + Swagger + Data JPA
+## 11. Spring Security, autenticação, autorização e JWT
 
-Agora temos três partes trabalhando juntas:
+Quando a aplicação já recebe requisições, processa regras e acessa dados, surge a pergunta: **quem pode acessar cada recurso?** É o papel do **Spring Security**.
 
-```text
-                    Swagger UI
-                         │
-                         ▼
-                      API REST
-                         │
-                         ▼
-                    Controller
-                         │
-                         ▼
-                      Service
-                         │
-                         ▼
-                     Repository
-                         │
-                         ▼
-                    Data JPA
-                         │
-                         ▼
-                     Database
+```
+Cliente → Spring Security → Controller → Service → Repository → Banco de Dados
 ```
 
-Observe que o Swagger não acessa diretamente o banco de dados.
+### Autenticação e autorização
 
-Ele interage com a **API**.
+| Conceito | Pergunta | Exemplos |
+|---|---|---|
+| **Autenticação** | **Quem é você?** | usuário e senha, token, certificado |
+| **Autorização** | **O que você pode fazer?** | Administrador cadastra usuários; Professor consulta alunos; Aluno vê apenas seus dados |
 
-A API, por sua vez, utiliza as camadas responsáveis pela lógica de negócio e pela persistência.
+```
+Usuário → Autenticação → Identidade → Autorização → Recurso da API
+```
 
-Essa distinção é fundamental para compreender a arquitetura de uma aplicação.
+### Swagger + Spring Security
+
+O Swagger UI continua útil em APIs protegidas: durante o desenvolvimento, ele permite informar um token e testar endpoints autenticados.
+
+> **Swagger não faz a segurança da aplicação.** Quem controla o acesso é o **Spring Security**.
+
+### JWT
+
+O **JWT (JSON Web Token)** é um token assinado que transporta informações de identidade e autorização:
+
+```
+Usuário → Login → Autenticação → JWT → Requisições seguintes → Spring Security → API
+```
+
+Estude o JWT **depois** de compreender autenticação e autorização.
 
 ---
 
-# 16. Spring Security
+## 12. Spring Cloud e microsserviços
 
-Depois que a aplicação consegue:
+Até aqui, imaginamos **uma aplicação** com API, dados e segurança. Sistemas maiores podem ser divididos em **vários serviços**:
 
-* receber requisições;
-* disponibilizar APIs;
-* processar regras de negócio;
-* acessar banco de dados;
-
-surge uma nova pergunta:
-
-> Quem pode acessar cada recurso?
-
-É nesse momento que entra o **Spring Security**.
-
-Ele fornece mecanismos para autenticação e autorização.
-
-A arquitetura passa a ser:
-
-```text
-Cliente
-   │
-   ▼
-Spring Security
-   │
-   ▼
-Controller
-   │
-   ▼
-Service
-   │
-   ▼
-Repository
-   │
-   ▼
-Banco de Dados
 ```
-
-A segurança passa a fazer parte do fluxo de acesso à aplicação.
-
----
-
-# 17. Autenticação e autorização
-
-É importante separar dois conceitos.
-
-### Autenticação
-
-Responde:
-
-> **Quem é você?**
-
-Exemplos:
-
-```text
-Usuário
-Senha
-Token
-Certificado
-```
-
-### Autorização
-
-Responde:
-
-> **O que você pode fazer?**
-
-Por exemplo:
-
-```text
-Administrador
-    → cadastrar usuários
-
-Professor
-    → consultar alunos
-
-Aluno
-    → consultar seus próprios dados
-```
-
-Podemos representar:
-
-```text
-Usuário
-   │
-   ▼
-Autenticação
-   │
-   ▼
-Identidade
-   │
-   ▼
-Autorização
-   │
-   ▼
-Recurso da API
-```
-
----
-
-# 18. Swagger + Spring Security
-
-Quando a aplicação passa a utilizar segurança, o Swagger continua sendo útil.
-
-O fluxo passa a ser:
-
-```text
-                    Swagger UI
-                         │
-                         ▼
-                  Autenticação
-                         │
-                         ▼
-                    Token
-                         │
-                         ▼
-                 Spring Security
-                         │
-                    autorizado?
-                    /         \
-                  não         sim
-                  │            │
-                  ▼            ▼
-                acesso      Controller
-                negado          │
-                                ▼
-                             Service
-                                │
-                                ▼
-                           Data JPA
-```
-
-Assim, o Swagger pode ser utilizado durante o desenvolvimento para testar endpoints que possuem mecanismos de autenticação e autorização.
-
-É importante compreender:
-
-> **Swagger não realiza a segurança da aplicação.**
-
-Quem controla o acesso é o **Spring Security**.
-
-O Swagger apenas fornece uma interface para documentar e interagir com a API.
-
----
-
-# 19. JWT
-
-Uma das tecnologias que pode ser estudada junto ao Spring Security é o **JWT — JSON Web Token**.
-
-Uma representação simplificada do processo é:
-
-```text
-Usuário
-   │
-   ▼
-Login
-   │
-   ▼
-Autenticação
-   │
-   ▼
-JWT
-   │
-   ▼
-Requisições futuras
-   │
-   ▼
-Spring Security
-   │
-   ▼
-API
-```
-
-O JWT permite transportar informações relacionadas à identidade e autorização em um token assinado.
-
-No estudo do Spring Security, o JWT deve ser apresentado depois que o aluno compreender autenticação e autorização.
-
----
-
-# 20. Spring Cloud
-
-Até aqui, podemos imaginar uma aplicação:
-
-```text
-             Uma aplicação
-                  │
-       ┌──────────┼──────────┐
-       ▼          ▼          ▼
-      API       Dados     Segurança
-```
-
-Entretanto, sistemas maiores podem ser divididos em vários serviços.
-
-Por exemplo:
-
-```text
                  Sistema
                     │
        ┌────────────┼────────────┐
@@ -730,67 +557,31 @@ Por exemplo:
   Usuários     Produtos      Pedidos
 ```
 
-Agora aparecem novos problemas:
+Surgem novos problemas:
 
-* comunicação entre serviços;
-* configuração distribuída;
-* descoberta de serviços;
-* roteamento;
-* tolerância a falhas;
-* gerenciamento de aplicações distribuídas.
+- comunicação entre serviços;
+- configuração distribuída;
+- descoberta de serviços;
+- roteamento (API Gateway);
+- tolerância a falhas;
+- gerenciamento de aplicações distribuídas.
 
-É nesse cenário que o **Spring Cloud** passa a fazer sentido.
+O **Spring Cloud** reúne projetos para resolver esses problemas.
 
----
+> **Não comece por aqui.** Microsserviços trazem complexidade real. Entenda primeiro uma aplicação Spring tradicional (monolítica).
 
-# 21. Spring Cloud e microsserviços
-
-Uma arquitetura distribuída pode ser representada assim:
-
-```text
-                       Cliente
-                          │
-                          ▼
-                     API Gateway
-                          │
-             ┌────────────┼────────────┐
-             ▼            ▼            ▼
-        Usuários       Produtos       Pedidos
-             │            │            │
-             └────────────┼────────────┘
-                          ▼
-                     Infraestrutura
 ```
-
-O Spring Cloud disponibiliza projetos destinados a problemas comuns encontrados em sistemas distribuídos.
-
-Portanto, o aluno não deve começar o estudo de Spring Cloud antes de compreender uma aplicação Spring tradicional.
-
-A sequência é importante:
-
-```text
-Aplicação monolítica
-        ↓
-API REST
-        ↓
-Banco de dados
-        ↓
-Segurança
-        ↓
-Problemas de escala/distribuição
-        ↓
-Microsserviços
-        ↓
-Spring Cloud
+Aplicação monolítica → API REST → Banco de dados → Segurança
+→ Problemas de escala/distribuição → Microsserviços → Spring Cloud
 ```
 
 ---
 
-# 22. A arquitetura completa estudada neste material
+## 13. A arquitetura completa
 
-Ao concluir os módulos principais, o aluno deverá ser capaz de visualizar uma aplicação aproximadamente assim:
+Ao concluir os módulos principais, você deverá enxergar uma aplicação assim:
 
-```text
+```
                            CLIENTE
                               │
                               ▼
@@ -815,21 +606,15 @@ Ao concluir os módulos principais, o aluno deverá ser capaz de visualizar uma 
                            DATABASE
 ```
 
-E paralelamente:
+E, em paralelo, a documentação:
 
-```text
-                         API REST
-                            │
-                            ▼
-                     OpenAPI / Swagger
-                            │
-                            ▼
-                       Swagger UI
+```
+API REST → OpenAPI / Swagger → Swagger UI
 ```
 
 Em uma arquitetura distribuída:
 
-```text
+```
                          CLIENTE
                             │
                             ▼
@@ -846,184 +631,116 @@ Em uma arquitetura distribuída:
 
 ---
 
-# 23. Módulos deste repositório
+## 14. Módulos deste repositório
 
-Este diretório está organizado inicialmente em cinco áreas principais.
+### Módulos principais
 
-## Spring Boot
+| Módulo | Conteúdo | Pasta |
+|---|---|---|
+| **Spring Boot** | Criação, configuração e execução de aplicações | `spring/boot/` |
+| **Spring MVC** | HTTP, Controllers e APIs | `spring/mvc/` |
+| **Spring Data JPA** | Persistência de dados com JPA | `spring/data_jpa/` |
+| **Spring Security** | Autenticação, autorização e proteção de APIs | `spring/security/` |
+| **Spring Cloud** | Microsserviços e aplicações distribuídas | `spring/cloud/` |
 
-Estudo da criação, configuração e execução de aplicações Spring.
+### Módulos complementares
 
-```text
-spring/boot/
-```
+Além dos cinco principais, o repositório prevê estudos sobre:
 
-## Spring MVC
+- Swagger/OpenAPI (um arquivo por módulo, em `spring/spring-swagger-<módulo>.md`);
+- testes com JUnit 5 e Mockito;
+- Testcontainers;
+- Docker e Docker Compose;
+- Flyway (versionamento de banco de dados);
+- mensageria com RabbitMQ e Apache Kafka;
+- OAuth2 e Keycloak;
+- GraphQL (Spring for GraphQL);
+- Spring Batch;
+- Redis (cache);
+- Actuator e observabilidade (Prometheus e Grafana).
 
-Estudo do desenvolvimento Web, HTTP, Controllers e APIs.
-
-```text
-spring/mvc/
-```
-
-## Spring Data JPA
-
-Estudo da persistência de dados utilizando JPA e o ecossistema Spring Data.
-
-```text
-spring/data_jpa/
-```
-
-## Spring Security
-
-Estudo de autenticação, autorização, proteção de APIs e mecanismos de segurança.
-
-```text
-spring/security/
-```
-
-## Spring Cloud
-
-Estudo de aplicações distribuídas, microsserviços e recursos relacionados à computação em nuvem.
-
-```text
-spring/cloud/
-```
+> Ajuste os links desta seção conforme os arquivos forem publicados.
 
 ---
 
-# 24. Ordem recomendada de estudo
+## 15. Ordem recomendada de estudo
 
-Para quem nunca estudou Spring, recomenda-se seguir esta ordem:
+Para quem nunca estudou Spring:
 
-```text
-01 → Spring e seus conceitos fundamentais
-
-02 → Spring Boot
-
+```
+01 → Fundamentos: IoC, DI e beans
+02 → Spring Boot (e a primeira aplicação)
 03 → Spring MVC
-
 04 → APIs REST
-
-05 → OpenAPI / Swagger
-
-06 → Spring Data JPA
-
-07 → Spring Security
-
-08 → JWT
-
-09 → Spring Cloud
+05 → Spring Data JPA
+06 → OpenAPI / Swagger
+07 → Testes (JUnit 5 e Mockito)
+08 → Spring Security
+09 → JWT
+10 → Docker (banco de dados e aplicação em contêineres)
+11 → Spring Cloud
 ```
 
-Essa sequência não significa que todos os projetos Spring precisem ser utilizados simultaneamente.
-
-A finalidade é construir gradualmente o conhecimento necessário para compreender aplicações cada vez mais complexas.
+Não é preciso usar todos os projetos ao mesmo tempo. A ideia é construir o conhecimento gradualmente. Quem preferir documentar a API desde o início pode antecipar o Swagger para logo depois das APIs REST.
 
 ---
 
-# 25. Uma visão simples para quem está começando
+## 16. Resumo para quem está começando
 
-Se você está vendo Spring pela primeira vez, tente memorizar inicialmente apenas esta ideia:
-
-```text
-Spring Boot
-     ↓
-cria e configura a aplicação
-
-Spring MVC
-     ↓
-recebe requisições HTTP
-
-Controller
-     ↓
-recebe a requisição
-
-Service
-     ↓
-executa a regra de negócio
-
-Spring Data JPA
-     ↓
-acessa os dados
-
-Spring Security
-     ↓
-protege os recursos
-
-Swagger/OpenAPI
-     ↓
-documenta e permite testar a API
-
-Spring Cloud
-     ↓
-auxilia na construção de sistemas distribuídos
+```
+Spring Boot         → cria e configura a aplicação
+Spring MVC          → recebe requisições HTTP
+Controller          → recebe a requisição
+Service             → executa a regra de negócio
+Repository / JPA    → acessa os dados
+Spring Security     → protege os recursos
+Swagger / OpenAPI   → documenta e permite testar a API
+Spring Cloud        → ajuda a construir sistemas distribuídos
 ```
 
-Não é necessário compreender tudo de uma vez.
+O mais importante ao estudar Spring **não é decorar anotações**, é compreender **responsabilidades**:
 
-O objetivo deste material é justamente permitir que cada conceito seja aprendido no momento em que ele se torna necessário.
+| Pergunta | Resposta |
+|---|---|
+| Quem recebe a requisição? | **Controller** |
+| Quem executa a regra de negócio? | **Service** |
+| Quem acessa os dados? | **Repository** |
+| Quem protege o acesso? | **Security** |
+| Quem documenta a API? | **OpenAPI / Swagger** |
+| Quem ajuda a estruturar sistemas distribuídos? | **Spring Cloud** |
+
+Quando essas responsabilidades estão claras, o código e as configurações passam a fazer muito mais sentido.
 
 ---
 
-# 26. O princípio fundamental
+## 17. Erros comuns de iniciantes
 
-O mais importante ao estudar Spring não é decorar anotações ou configurações.
+1. **Começar por Spring Cloud ou microsserviços** antes de dominar uma aplicação simples.
+2. **Colocar regra de negócio no Controller.** O Controller deve apenas receber a requisição e delegar ao Service.
+3. **Usar `new` para criar objetos que deveriam ser beans**, perdendo a injeção de dependências.
+4. **Controllers fora do pacote da classe principal**, o que impede a varredura de componentes.
+5. **Expor entidades JPA diretamente na API.** Prefira DTOs (por exemplo, `record`).
+6. **Guardar senhas e segredos no código.** Use variáveis de ambiente ou arquivos de configuração externos e nunca envie segredos ao GitHub.
+7. **Copiar tutoriais de versões muito antigas.** Verifique a versão do Spring Boot usada no tutorial; algumas configurações e nomes de dependências mudaram entre as versões 2.x, 3.x e 4.x.
 
-É compreender **responsabilidades**.
+---
 
-Uma aplicação bem estruturada procura responder:
+## Objetivo deste repositório
 
-```text
-Quem recebe a requisição?
-        ↓
-Controller
+Apresentar o ecossistema Spring de forma **progressiva, didática e integrada**, partindo de conceitos fundamentais e avançando gradualmente para APIs, persistência, segurança e sistemas distribuídos. A proposta é que o estudante compreenda:
 
-Quem executa a regra de negócio?
-        ↓
-Service
+- por que cada tecnologia existe;
+- qual problema ela resolve;
+- como ela se relaciona com as demais;
+- em que momento deve ser utilizada;
+- quais responsabilidades pertencem a cada camada;
+- como uma aplicação Spring evolui ao longo do desenvolvimento.
 
-Quem acessa os dados?
-        ↓
-Repository
+---
 
-Quem protege o acesso?
-        ↓
-Security
+## Mapa conceitual
 
-Quem documenta a API?
-        ↓
-OpenAPI / Swagger
-
-Quem ajuda a estruturar sistemas distribuídos?
-        ↓
-Spring Cloud
 ```
-
-Quando essas responsabilidades estão claras, os códigos e as configurações passam a fazer muito mais sentido.
-
----
-
-# 27. Objetivo deste repositório
-
-Este diretório tem como objetivo apresentar o ecossistema Spring de maneira **progressiva, didática e integrada**, partindo dos conceitos fundamentais e avançando gradualmente para aplicações mais complexas.
-
-A proposta é que o estudante não apenas aprenda a utilizar determinadas ferramentas, mas compreenda:
-
-* por que cada tecnologia existe;
-* qual problema ela resolve;
-* como ela se relaciona com as demais;
-* em qual momento deve ser utilizada;
-* quais responsabilidades pertencem a cada camada;
-* como uma aplicação Spring evolui ao longo do seu desenvolvimento.
-
-O estudo parte de uma aplicação simples e evolui progressivamente até conceitos relacionados a APIs, persistência, segurança e sistemas distribuídos.
-
----
-
-## 28. Mapa conceitual
-
-```text
                          ECOSSISTEMA SPRING
                                   │
                                   ▼
@@ -1062,16 +779,15 @@ O estudo parte de uma aplicação simples e evolui progressivamente até conceit
 
 ## Referências
 
-* Spring — [https://spring.io/](https://spring.io/)
-* Spring Boot — [https://spring.io/projects/spring-boot](https://spring.io/projects/spring-boot)
-* Spring Framework — [https://spring.io/projects/spring-framework](https://spring.io/projects/spring-framework)
-* Spring MVC — [https://docs.spring.io/spring-framework/reference/web/webmvc.html](https://docs.spring.io/spring-framework/reference/web/webmvc.html)
-* Spring Data — [https://spring.io/projects/spring-data](https://spring.io/projects/spring-data)
-* Spring Security — [https://spring.io/projects/spring-security](https://spring.io/projects/spring-security)
-* Spring Cloud — [https://spring.io/projects/spring-cloud](https://spring.io/projects/spring-cloud)
-* OpenAPI — [https://www.openapis.org/](https://www.openapis.org/)
-* Swagger — [https://swagger.io/](https://swagger.io/)
-* Springdoc OpenAPI — [https://springdoc.org/](https://springdoc.org/)
-
-ofundariam cada assunto.
-
+- Spring — <https://spring.io/>
+- Spring Initializr — <https://start.spring.io/>
+- Spring Boot — <https://spring.io/projects/spring-boot>
+- Spring Framework — <https://spring.io/projects/spring-framework>
+- Spring MVC — <https://docs.spring.io/spring-framework/reference/web/webmvc.html>
+- Spring Data — <https://spring.io/projects/spring-data>
+- Spring Security — <https://spring.io/projects/spring-security>
+- Spring Cloud — <https://spring.io/projects/spring-cloud>
+- Spring Guides (tutoriais oficiais) — <https://spring.io/guides>
+- OpenAPI — <https://www.openapis.org/>
+- Swagger — <https://swagger.io/>
+- springdoc-openapi — <https://springdoc.org/>
