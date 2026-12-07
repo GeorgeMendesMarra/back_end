@@ -1,12 +1,24 @@
 # ☕ Back-End — Java e Tecnologias do Lado Servidor
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white) ![Back-End](https://img.shields.io/badge/Desenvolvimento-Back--End-blue) ![Spring](https://img.shields.io/badge/Spring-6DB33F?style=flat&logo=spring&logoColor=white) ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat&logo=hibernate&logoColor=white) ![Java EE](https://img.shields.io/badge/Java%20Enterprise-5382A1?style=flat&logo=java&logoColor=white) ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-success)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Back-End](https://img.shields.io/badge/Desenvolvimento-Back--End-blue)
+![Spring](https://img.shields.io/badge/Spring-6DB33F?style=flat&logo=spring&logoColor=white)
+![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat&logo=hibernate&logoColor=white)
+![Java EE](https://img.shields.io/badge/Java%20Enterprise-5382A1?style=flat&logo=java&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat&logo=nodedotjs&logoColor=white)
+![CGI](https://img.shields.io/badge/CGI-RFC%203875-informational)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-success)
+
+---
 
 # 📚 Sobre o Repositório
 
 Este repositório foi criado para centralizar **materiais didáticos, exemplos práticos, códigos-fonte, exercícios e experimentos relacionados ao desenvolvimento Back-End**, com ênfase no ecossistema **Java** e nas tecnologias utilizadas no desenvolvimento de aplicações corporativas.
 
-O conteúdo é destinado principalmente a estudantes de graduação e pós-graduação, desenvolvedores iniciantes e profissionais que desejam aprofundar seus conhecimentos em **programação do lado servidor, persistência de dados, componentes corporativos, frameworks Spring e arquiteturas de aplicações Java**.
+Para que o estudante compreenda **o que é comum e o que é diferente** entre as abordagens de programação do lado servidor, o repositório também apresenta tecnologias complementares: **CGI**, **PHP** e **Node.js**, além de **Java sem framework**.
+
+O conteúdo é destinado principalmente a estudantes de graduação e pós-graduação, desenvolvedores iniciantes e profissionais que desejam aprofundar seus conhecimentos em **programação do lado servidor, persistência de dados, componentes corporativos, frameworks Spring e arquiteturas de aplicações**.
 
 A proposta é estabelecer uma ponte entre os **fundamentos teóricos da programação Back-End** e sua aplicação em projetos reais.
 
@@ -22,6 +34,8 @@ Este repositório tem como principais objetivos:
 - 🗄️ Trabalhar persistência e acesso a dados;
 - 🔄 Apresentar o mapeamento objeto-relacional;
 - 🍃 Explorar o framework Spring e seus principais módulos;
+- 🧱 Compreender o funcionamento do Back-End **sem framework** (HTTP, JDBC, CGI);
+- 🔀 Comparar diferentes tecnologias e modelos de execução (Java, PHP, Node.js, CGI);
 - 📦 Demonstrar organização e estruturação de aplicações;
 - 🧪 Fornecer exemplos práticos para aulas e estudos;
 - 📖 Servir como material de apoio acadêmico;
@@ -35,6 +49,18 @@ O repositório está organizado em módulos independentes, permitindo que cada t
 
 ```
 back_end/
+│
+├── cgi/
+│   └── cgi-back-end.md
+│
+├── java/
+│   └── java-back-end-sem-framework.md
+│
+├── php/
+│   └── php-back-end.md
+│
+├── nodejs/
+│   └── nodejs-back-end.md
 │
 ├── enterprise_java_beans/
 │   └── Exemplos relacionados a componentes corporativos Java
@@ -51,6 +77,94 @@ back_end/
 │
 └── README.md
 ```
+
+---
+
+# 🧭 Trilha de Estudos Sugerida
+
+Os módulos podem ser estudados na ordem abaixo, do mais básico ao mais abstrato:
+
+```
+1. CGI                 ➜ o protocolo "puro": processo, variáveis de ambiente, stdin/stdout
+        ↓
+2. Java sem framework  ➜ servidor HTTP, JDBC e camadas feitos "à mão"
+        ↓
+3. PHP / Node.js       ➜ outras linguagens e modelos de execução (comparação)
+        ↓
+4. EJB                 ➜ componentes corporativos
+        ↓
+5. Hibernate           ➜ persistência e mapeamento objeto-relacional
+        ↓
+6. Spring              ➜ frameworks que automatizam tudo o que foi visto antes
+```
+
+> **Ideia central:** quem entende o que acontece *por baixo* dos frameworks consegue usá-los melhor, depurar problemas com mais facilidade e escolher a ferramenta adequada para cada projeto.
+
+---
+
+# 🌐 CGI — Common Gateway Interface
+
+O diretório `cgi` apresenta o **CGI (RFC 3875)**, o mecanismo original pelo qual um servidor web executa programas externos para gerar conteúdo dinâmico. É a base conceitual de PHP, Servlets, FastCGI e dos frameworks modernos.
+
+| Arquivo | Conteúdo |
+| ------- | -------- |
+| [`cgi-back-end.md`](cgi/cgi-back-end.md) | Funcionamento, variáveis de ambiente, formulários, cookies, API REST em CGI, segurança, depuração e evolução (FastCGI, Servlets, WSGI) |
+
+Conceitos trabalhados:
+
+- Modelo de **um processo por requisição**;
+- Variáveis de ambiente, `stdin` e `stdout`;
+- Formato da resposta HTTP gerada pelo programa;
+- Configuração do Apache (`mod_cgid`);
+- Exemplos em Bash, Python e C;
+- Segurança (injeção de comandos, XSS, path traversal);
+- Limitações de desempenho e o caminho até FastCGI e Servlets.
+
+📁 Diretório: `cgi/`
+
+---
+
+# 🧱 Java sem Framework
+
+O diretório `java` mostra como construir um back end completo **apenas com o JDK** e duas bibliotecas (driver JDBC e Jackson), sem Spring.
+
+| Arquivo | Conteúdo |
+| ------- | -------- |
+| [`java-back-end-sem-framework.md`](java/java-back-end-sem-framework.md) | `HttpServer` do JDK, JDBC, camadas (handler → service → repository), injeção manual de dependências, PBKDF2, concorrência, testes e Servlets |
+
+Conceitos trabalhados:
+
+- Servidor HTTP embutido no JDK;
+- Acesso a banco com **JDBC** e `PreparedStatement`;
+- `record`, `Optional`, `try-with-resources` e virtual threads;
+- Arquitetura em camadas sem container de injeção;
+- Comparação entre Java puro, Servlets e Spring Boot.
+
+📁 Diretório: `java/`
+
+---
+
+# 🐘 PHP
+
+O diretório `php` apresenta o PHP como alternativa de back end, com ênfase em **PDO, API REST, segurança e frameworks** (Laravel, Symfony).
+
+| Arquivo | Conteúdo |
+| ------- | -------- |
+| [`php-back-end.md`](php/php-back-end.md) | Ciclo da requisição, PDO, API REST, sessões, segurança, Composer, camadas, frameworks e comparação com Java |
+
+📁 Diretório: `php/`
+
+---
+
+# 🟢 Node.js
+
+O diretório `nodejs` apresenta o **Node.js** e seu modelo **assíncrono e orientado a eventos**, com uma API REST construída com o módulo `http` nativo e, depois, com o Express.
+
+| Arquivo | Conteúdo |
+| ------- | -------- |
+| [`nodejs-back-end.md`](nodejs/nodejs-back-end.md) | Event loop, `async/await`, `node:http`, PostgreSQL com `pg`, Express, segurança, testes nativos, `cluster`, Docker e comparação com PHP, Java e CGI |
+
+📁 Diretório: `nodejs/`
 
 ---
 
@@ -122,6 +236,23 @@ Cada arquivo segue a mesma estrutura: conceito, principais componentes, exemplo 
 
 ---
 
+# ⚖️ Comparação entre as Abordagens
+
+| Aspecto | CGI | PHP | Node.js | Java sem framework | Java + Spring |
+| ------- | --- | --- | ------- | ------------------ | ------------- |
+| **Linguagem** | Qualquer uma | PHP | JavaScript / TypeScript | Java | Java |
+| **Modelo de execução** | Processo por requisição | Processos persistentes (pool) | Processo persistente, event loop | Processo persistente (JVM) | Processo persistente (JVM) |
+| **Concorrência** | Um processo por requisição | Um processo por requisição | Assíncrona, thread única de JS | Várias threads | Várias threads |
+| **Estado em memória entre requisições** | Não | Não | Sim | Sim | Sim |
+| **Servidor HTTP** | Apache (externo) | Apache / Nginx + PHP-FPM | `node:http` (embutido) | `HttpServer` (JDK) | Tomcat embutido |
+| **Acesso a banco** | Biblioteca da linguagem | PDO | `pg` / ORMs | JDBC | Spring Data JPA |
+| **Gerenciador de dependências** | — | Composer | npm | Maven / Gradle | Maven / Gradle |
+| **Produtividade** | Baixa | Alta | Alta | Média/Baixa | Alta |
+| **Controle sobre o que acontece** | Total | Total | Total | Total | Parcial |
+| **Uso típico** | Legado, embarcados, estudo | Sites, CMS, APIs | APIs, tempo real, microsserviços | Estudo, serviços pequenos | Sistemas corporativos |
+
+---
+
 # 🔗 Relação entre Java, Back-End e Banco de Dados
 
 Um dos objetivos deste projeto é demonstrar como os diferentes componentes de uma aplicação Back-End podem trabalhar em conjunto.
@@ -137,7 +268,7 @@ Uma arquitetura simplificada pode ser representada da seguinte forma:
                ▼
 ┌──────────────────────────────┐
 │          Back-End            │
-│      Java / Spring Boot      │
+│ Java / Spring / PHP / Node   │
 └──────────────┬───────────────┘
                │
                ▼
@@ -149,7 +280,7 @@ Uma arquitetura simplificada pode ser representada da seguinte forma:
                ▼
 ┌──────────────────────────────┐
 │        Persistência          │
-│   Hibernate / Spring Data    │
+│ JDBC / PDO / Hibernate / JPA │
 │             ORM              │
 └──────────────┬───────────────┘
                │
@@ -161,6 +292,7 @@ Uma arquitetura simplificada pode ser representada da seguinte forma:
 ```
 
 Essa representação permite compreender uma das ideias fundamentais do desenvolvimento Back-End:
+
 > **A aplicação não é apenas código. Ela é composta por diferentes camadas e tecnologias que trabalham conjuntamente para processar regras de negócio, persistir informações e disponibilizar serviços.**
 
 ---
@@ -181,24 +313,41 @@ O estudo dos exemplos deste repositório está relacionado a conceitos fundament
 
 ### Desenvolvimento Back-End
 
+- Protocolo HTTP (métodos, cabeçalhos, códigos de status);
 - Regras de negócio;
 - Camadas da aplicação;
 - Serviços;
 - Persistência;
 - Transações;
-- APIs;
+- APIs REST;
 - Segurança;
 - Integração com bancos de dados.
 
 ### Persistência
 
 - CRUD;
+- JDBC e consultas parametrizadas;
 - ORM;
 - Entidades;
 - Relacionamentos;
 - Consultas;
 - Transações;
 - Mapeamento objeto-relacional.
+
+### Modelos de Execução e Concorrência
+
+- Processo por requisição (CGI);
+- Processos persistentes (FastCGI, PHP-FPM);
+- Threads (Java);
+- Event loop e E/S não bloqueante (Node.js).
+
+### Segurança
+
+- SQL Injection;
+- XSS;
+- Armazenamento seguro de senhas;
+- Validação de entrada;
+- Gerenciamento de segredos e variáveis de ambiente.
 
 ### Arquitetura
 
@@ -214,21 +363,25 @@ O estudo dos exemplos deste repositório está relacionado a conceitos fundament
 
 # 🛠️ Tecnologias e Conceitos
 
-| Tecnologia / Conceito    | Finalidade                                 |
-| ------------------------ | ------------------------------------------ |
-| ☕ Java                   | Linguagem principal                        |
-| 🏢 Java Enterprise        | Desenvolvimento de aplicações corporativas |
-| 🧩 EJB                    | Componentes e serviços corporativos        |
-| 🗄️ Hibernate             | Persistência e ORM                         |
-| 🔄 JPA                    | Persistência de objetos Java               |
-| 🍃 Spring Boot            | Criação simplificada de aplicações Java    |
-| 🌐 Spring MVC             | APIs REST e aplicações web                 |
-| 🗃️ Spring Data JPA       | Persistência e acesso a dados              |
-| 🔐 Spring Security        | Autenticação e autorização                 |
-| ☁️ Spring Cloud           | Arquiteturas de microsserviços             |
-| 🗃️ Banco de Dados        | Armazenamento persistente                  |
-| 🏗️ Padrões Arquiteturais | Organização das aplicações                 |
-| 🌐 APIs                   | Comunicação entre sistemas                 |
+| Tecnologia / Conceito | Finalidade |
+| --------------------- | ---------- |
+| ☕ Java | Linguagem principal |
+| 🏢 Java Enterprise | Desenvolvimento de aplicações corporativas |
+| 🧱 Java sem framework | HTTP, JDBC e camadas sem frameworks |
+| 🧩 EJB | Componentes e serviços corporativos |
+| 🗄️ Hibernate | Persistência e ORM |
+| 🔄 JPA | Persistência de objetos Java |
+| 🍃 Spring Boot | Criação simplificada de aplicações Java |
+| 🌐 Spring MVC | APIs REST e aplicações web |
+| 🗃️ Spring Data JPA | Persistência e acesso a dados |
+| 🔐 Spring Security | Autenticação e autorização |
+| ☁️ Spring Cloud | Arquiteturas de microsserviços |
+| 🌐 CGI | Fundamentos da web dinâmica |
+| 🐘 PHP | Back end com PDO, APIs e frameworks |
+| 🟢 Node.js | Back end assíncrono com JavaScript |
+| 🗃️ Banco de Dados | Armazenamento persistente |
+| 🏗️ Padrões Arquiteturais | Organização das aplicações |
+| 🌐 APIs | Comunicação entre sistemas |
 
 > Algumas tecnologias podem ser incorporadas ao repositório progressivamente conforme a evolução dos estudos e das disciplinas.
 
@@ -246,7 +399,9 @@ Este repositório pode ser utilizado como material de apoio em disciplinas relac
 - Banco de Dados;
 - Arquitetura de Software;
 - Desenvolvimento de Aplicações Corporativas;
-- Java Enterprise.
+- Java Enterprise;
+- Linguagens de Programação (comparação de paradigmas e modelos de execução);
+- Segurança de Aplicações Web.
 
 ---
 
@@ -281,33 +436,42 @@ O repositório está em **desenvolvimento contínuo**.
 
 Novos exemplos e tecnologias poderão ser adicionados conforme a evolução das disciplinas, projetos acadêmicos e estudos relacionados ao desenvolvimento Back-End.
 
-Possíveis evoluções incluem:
+Legenda: ✅ disponível • 🚧 em preparação • 🔜 planejado
 
 ```
-Java
+Back-End
  │
- ├── Programação Orientada a Objetos
+ ├── Fundamentos
+ │   ├── CGI ✅
+ │   ├── PHP ✅
+ │   ├── Node.js ✅
+ │   └── Java sem framework ✅
  │
- ├── Java Web
+ ├── Java
+ │   ├── Programação Orientada a Objetos
+ │   ├── Java Web
+ │   ├── Servlets / JSP 🔜
+ │   ├── EJB ✅
+ │   ├── JPA / Hibernate ✅
+ │   │
+ │   └── Spring ✅
+ │       ├── Spring Boot ✅
+ │       ├── Spring MVC ✅
+ │       ├── Spring Data JPA ✅
+ │       ├── Spring Security ✅
+ │       └── Spring Cloud ✅
  │
- ├── Servlets / JSP
+ ├── APIs REST 🔜
  │
- ├── EJB
+ ├── Banco de Dados e SQL 🔜
  │
- ├── JPA / Hibernate
+ ├── Testes automatizados 🔜
  │
- ├── Spring ✅
- │   ├── Spring Boot ✅
- │   ├── Spring MVC ✅
- │   ├── Spring Data JPA ✅
- │   ├── Spring Security ✅
- │   └── Spring Cloud ✅
+ ├── Microsserviços 🔜
  │
- ├── APIs REST
+ ├── Deploy (Docker, CI/CD) 🔜
  │
- ├── Microsserviços
- │
- └── Arquitetura de Sistemas
+ └── Arquitetura de Sistemas 🔜
 ```
 
 ---
@@ -361,7 +525,7 @@ O compartilhamento de materiais acadêmicos e exemplos práticos contribui para 
 
 ---
 
-## ☕ Java • 🏗️ Back-End • 🍃 Spring • 🗄️ Hibernate • 🧩 Java Enterprise
+## ☕ Java • 🏗️ Back-End • 🍃 Spring • 🗄️ Hibernate • 🧩 Java Enterprise • 🐘 PHP • 🟢 Node.js • 🌐 CGI
 
 **Professor George Mendes Marra**
 
