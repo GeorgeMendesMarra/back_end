@@ -3,6 +3,8 @@
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
 ![Back-End](https://img.shields.io/badge/Desenvolvimento-Back--End-blue)
 ![Spring](https://img.shields.io/badge/Spring-6DB33F?style=flat&logo=spring&logoColor=white)
+![Quarkus](https://img.shields.io/badge/Quarkus-4695EB?style=flat&logo=quarkus&logoColor=white)
+![Micronaut](https://img.shields.io/badge/Micronaut-000000?style=flat&logo=micronaut&logoColor=white)
 ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat&logo=hibernate&logoColor=white)
 ![Java EE](https://img.shields.io/badge/Java%20Enterprise-5382A1?style=flat&logo=java&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
@@ -18,7 +20,9 @@ Este repositório foi criado para centralizar **materiais didáticos, exemplos p
 
 Para que o estudante compreenda **o que é comum e o que é diferente** entre as abordagens de programação do lado servidor, o repositório também apresenta tecnologias complementares: **CGI**, **PHP** e **Node.js**, além de **Java sem framework**.
 
-O conteúdo é destinado principalmente a estudantes de graduação e pós-graduação, desenvolvedores iniciantes e profissionais que desejam aprofundar seus conhecimentos em **programação do lado servidor, persistência de dados, componentes corporativos, frameworks Spring e arquiteturas de aplicações**.
+Além do **Spring**, o repositório traz os frameworks Java *cloud native* **Quarkus** e **Micronaut**, com material voltado a **iniciantes em frameworks Java** e o mesmo projeto de exemplo nos dois, para facilitar a comparação.
+
+O conteúdo é destinado principalmente a estudantes de graduação e pós-graduação, desenvolvedores iniciantes e profissionais que desejam aprofundar seus conhecimentos em **programação do lado servidor, persistência de dados, componentes corporativos, frameworks Java (Spring, Quarkus e Micronaut) e arquiteturas de aplicações**.
 
 A proposta é estabelecer uma ponte entre os **fundamentos teóricos da programação Back-End** e sua aplicação em projetos reais.
 
@@ -34,6 +38,7 @@ Este repositório tem como principais objetivos:
 - 🗄️ Trabalhar persistência e acesso a dados;
 - 🔄 Apresentar o mapeamento objeto-relacional;
 - 🍃 Explorar o framework Spring e seus principais módulos;
+- ⚡ Apresentar frameworks *cloud native* (Quarkus e Micronaut), com inicialização rápida, baixo consumo de memória e imagens nativas;
 - 🧱 Compreender o funcionamento do Back-End **sem framework** (HTTP, JDBC, CGI);
 - 🔀 Comparar diferentes tecnologias e modelos de execução (Java, PHP, Node.js, CGI);
 - 📦 Demonstrar organização e estruturação de aplicações;
@@ -75,6 +80,18 @@ back_end/
 │   ├── spring-security.md
 │   └── spring-cloud.md
 │
+├── quarkus/
+│   ├── README.md
+│   ├── 01-introducao.md … 09-build-nativo-docker.md
+│   ├── exercicios.md
+│   └── exemplo-crud-produtos/
+│
+├── micronaut/
+│   ├── README.md
+│   ├── 01-introducao.md … 09-http-client-build-nativo.md
+│   ├── exercicios.md
+│   └── exemplo-crud-produtos/
+│
 └── README.md
 ```
 
@@ -96,6 +113,8 @@ Os módulos podem ser estudados na ordem abaixo, do mais básico ao mais abstrat
 5. Hibernate           ➜ persistência e mapeamento objeto-relacional
         ↓
 6. Spring              ➜ frameworks que automatizam tudo o que foi visto antes
+        ↓
+7. Quarkus / Micronaut ➜ frameworks cloud native: trabalho em build/compilação, imagens nativas
 ```
 
 > **Ideia central:** quem entende o que acontece *por baixo* dos frameworks consegue usá-los melhor, depurar problemas com mais facilidade e escolher a ferramenta adequada para cada projeto.
@@ -236,6 +255,69 @@ Cada arquivo segue a mesma estrutura: conceito, principais componentes, exemplo 
 
 ---
 
+# ⚡ Quarkus
+
+O diretório `quarkus` apresenta o **Quarkus**, framework Java *cloud native* que move boa parte do processamento para o **momento do build**, o que resulta em inicialização rápida, baixo consumo de memória e suporte central a **executáveis nativos** (GraalVM/Mandrel). O material é voltado a **iniciantes em frameworks Java**.
+
+| Arquivo | Conteúdo |
+| ------- | -------- |
+| [`01-introducao.md`](quarkus/01-introducao.md) | O que é um framework, inversão de controle, o que é o Quarkus e comparação com Spring Boot |
+| [`02-primeiro-projeto.md`](quarkus/02-primeiro-projeto.md) | code.quarkus.io, CLI, estrutura do projeto, extensões e *Dev Mode* (live reload, Dev UI) |
+| [`03-rest-endpoints.md`](quarkus/03-rest-endpoints.md) | Quarkus REST (Jakarta REST/JAX-RS), JSON, status HTTP e Swagger UI |
+| [`04-cdi-injecao-dependencia.md`](quarkus/04-cdi-injecao-dependencia.md) | CDI (ArC), escopos, `@Inject`, qualificadores e camadas |
+| [`05-panache-persistencia.md`](quarkus/05-panache-persistencia.md) | Hibernate ORM + Panache: Active Record × Repository, consultas e `import.sql` |
+| [`06-configuracao-perfis.md`](quarkus/06-configuracao-perfis.md) | `application.properties`, perfis, `@ConfigProperty`, `@ConfigMapping` e *Dev Services* |
+| [`07-validacao-erros.md`](quarkus/07-validacao-erros.md) | Bean Validation, DTOs, exceções de negócio e `@ServerExceptionMapper` |
+| [`08-testes.md`](quarkus/08-testes.md) | `@QuarkusTest`, REST Assured, `@InjectMock` e Continuous Testing |
+| [`09-build-nativo-docker.md`](quarkus/09-build-nativo-docker.md) | Pacote JVM, executável nativo, Docker e Docker Compose |
+| [`exercicios.md`](quarkus/exercicios.md) | 20 exercícios em 6 níveis e critérios de avaliação |
+| [`exemplo-crud-produtos/`](quarkus/exemplo-crud-produtos/) | Projeto completo: API REST de produtos com camadas, validação, erros e testes |
+
+📁 Diretório:
+
+`quarkus/`
+
+---
+
+# 🚀 Micronaut
+
+O diretório `micronaut` apresenta o **Micronaut**, framework Java *cloud native* que resolve injeção de dependência, rotas, serialização e consultas **em tempo de compilação** (processadores de anotação), sem reflexão. O resultado é inicialização rápida, erros detectados cedo e ótima compatibilidade com imagens nativas. O material é voltado a **iniciantes em frameworks Java** e usa o mesmo projeto de exemplo da pasta `quarkus/`.
+
+| Arquivo | Conteúdo |
+| ------- | -------- |
+| [`01-introducao.md`](micronaut/01-introducao.md) | O que é um framework, processamento em compilação e comparação Micronaut × Quarkus × Spring Boot |
+| [`02-primeiro-projeto.md`](micronaut/02-primeiro-projeto.md) | Micronaut Launch, CLI `mn`, estrutura do projeto e processadores de anotação |
+| [`03-controllers-rest.md`](micronaut/03-controllers-rest.md) | `@Controller`, rotas, `HttpResponse`, `@Serdeable` e OpenAPI |
+| [`04-injecao-dependencia.md`](micronaut/04-injecao-dependencia.md) | Beans, escopos, `@Named`, `@Primary`, `@Requires` e `@Factory` |
+| [`05-micronaut-data.md`](micronaut/05-micronaut-data.md) | Micronaut Data JDBC, entidades como *records* e consultas derivadas do nome do método |
+| [`06-configuracao-ambientes.md`](micronaut/06-configuracao-ambientes.md) | `application.properties`, ambientes, `@Value`, `@ConfigurationProperties` e Test Resources |
+| [`07-validacao-erros.md`](micronaut/07-validacao-erros.md) | Bean Validation, DTOs, exceções de negócio e `ExceptionHandler` |
+| [`08-testes.md`](micronaut/08-testes.md) | `@MicronautTest`, `HttpClient`, `@MockBean` e testes unitários puros |
+| [`09-http-client-build-nativo.md`](micronaut/09-http-client-build-nativo.md) | Cliente HTTP declarativo (ViaCEP), JAR, imagem nativa e Docker |
+| [`exercicios.md`](micronaut/exercicios.md) | 21 exercícios em 6 níveis e critérios de avaliação |
+| [`exemplo-crud-produtos/`](micronaut/exemplo-crud-produtos/) | Projeto completo: a mesma API de produtos do Quarkus, para comparação |
+
+📁 Diretório:
+
+`micronaut/`
+
+---
+
+# 🆚 Spring × Quarkus × Micronaut
+
+| Aspecto | Spring Boot | Quarkus | Micronaut |
+| ------- | ----------- | ------- | --------- |
+| **Onde faz o trabalho pesado** | Execução (reflexão), com AOT opcional | Build (*build steps*) | Compilação (processadores de anotação) |
+| **Injeção de dependência** | `@Autowired` / construtor | CDI: `@Inject`, `@ApplicationScoped` | JSR-330: `@Inject`, `@Singleton` |
+| **REST** | `@RestController`, `@GetMapping` | `@Path`, `@GET` | `@Controller`, `@Get` |
+| **Persistência** | Spring Data JPA | Hibernate ORM + Panache | Micronaut Data (JDBC/JPA) |
+| **Containers em desenvolvimento** | Testcontainers / Docker Compose | Dev Services | Test Resources |
+| **Recarregamento** | DevTools | *Dev Mode* (live reload) | Reinício automático pelo plugin |
+| **Imagem nativa** | Spring AOT + GraalVM | Suporte central | Suporte central |
+| **Uso típico** | Sistemas corporativos em geral | Microsserviços em Kubernetes, serverless | Microsserviços, serverless, funções |
+
+---
+
 # ⚖️ Comparação entre as Abordagens
 
 | Aspecto | CGI | PHP | Node.js | Java sem framework | Java + Spring |
@@ -268,7 +350,8 @@ Uma arquitetura simplificada pode ser representada da seguinte forma:
                ▼
 ┌──────────────────────────────┐
 │          Back-End            │
-│ Java / Spring / PHP / Node   │
+│ Java / Spring / Quarkus /    │
+│ Micronaut / PHP / Node       │
 └──────────────┬───────────────┘
                │
                ▼
@@ -281,7 +364,7 @@ Uma arquitetura simplificada pode ser representada da seguinte forma:
 ┌──────────────────────────────┐
 │        Persistência          │
 │ JDBC / PDO / Hibernate / JPA │
-│             ORM              │
+│ Panache / Micronaut Data     │
 └──────────────┬───────────────┘
                │
                ▼
@@ -376,6 +459,9 @@ O estudo dos exemplos deste repositório está relacionado a conceitos fundament
 | 🗃️ Spring Data JPA | Persistência e acesso a dados |
 | 🔐 Spring Security | Autenticação e autorização |
 | ☁️ Spring Cloud | Arquiteturas de microsserviços |
+| ⚡ Quarkus | Framework *cloud native* com processamento em build e imagens nativas |
+| 🚀 Micronaut | Framework *cloud native* com injeção e consultas geradas na compilação |
+| 📦 GraalVM / Docker | Executáveis nativos e containers |
 | 🌐 CGI | Fundamentos da web dinâmica |
 | 🐘 PHP | Back end com PDO, APIs e frameworks |
 | 🟢 Node.js | Back end assíncrono com JavaScript |
@@ -454,22 +540,32 @@ Back-End
  │   ├── EJB ✅
  │   ├── JPA / Hibernate ✅
  │   │
- │   └── Spring ✅
- │       ├── Spring Boot ✅
- │       ├── Spring MVC ✅
- │       ├── Spring Data JPA ✅
- │       ├── Spring Security ✅
- │       └── Spring Cloud ✅
+ │   ├── Spring ✅
+ │   │   ├── Spring Boot ✅
+ │   │   ├── Spring MVC ✅
+ │   │   ├── Spring Data JPA ✅
+ │   │   ├── Spring Security ✅
+ │   │   └── Spring Cloud ✅
+ │   │
+ │   ├── Quarkus ✅
+ │   │   ├── REST, CDI e Panache ✅
+ │   │   ├── Configuração, validação e testes ✅
+ │   │   └── Build nativo e Docker ✅
+ │   │
+ │   └── Micronaut ✅
+ │       ├── Controllers, injeção e Micronaut Data ✅
+ │       ├── Configuração, validação e testes ✅
+ │       └── Cliente HTTP, build nativo e Docker ✅
  │
  ├── APIs REST 🔜
  │
  ├── Banco de Dados e SQL 🔜
  │
- ├── Testes automatizados 🔜
+ ├── Testes automatizados 🚧 (iniciado em Quarkus e Micronaut)
  │
- ├── Microsserviços 🔜
+ ├── Microsserviços 🚧 (Spring Cloud, Quarkus e Micronaut)
  │
- ├── Deploy (Docker, CI/CD) 🔜
+ ├── Deploy (Docker, CI/CD) 🚧 (Docker e imagens nativas em Quarkus e Micronaut)
  │
  └── Arquitetura de Sistemas 🔜
 ```
@@ -525,7 +621,7 @@ O compartilhamento de materiais acadêmicos e exemplos práticos contribui para 
 
 ---
 
-## ☕ Java • 🏗️ Back-End • 🍃 Spring • 🗄️ Hibernate • 🧩 Java Enterprise • 🐘 PHP • 🟢 Node.js • 🌐 CGI
+## ☕ Java • 🏗️ Back-End • 🍃 Spring • ⚡ Quarkus • 🚀 Micronaut • 🗄️ Hibernate • 🧩 Java Enterprise • 🐘 PHP • 🟢 Node.js • 🌐 CGI
 
 **Professor George Mendes Marra**
 
